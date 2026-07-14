@@ -7,9 +7,10 @@ reply in the language she uses. App UI text is **Swedish**.
 
 ## Workflow (important)
 
-- **Never push to main** (after the initial bootstrap commit) — develop on a
-  feature branch, push it, and let Annika merge PRs herself in the GitHub UI
-  (saves credits).
+- **Push directly to main** — Annika has decided she won't review or test
+  branches for this repo (unlike plant-care, which uses PRs). Railway
+  deploys main on push, so verify locally before pushing (see below);
+  a bad push goes straight to production.
 - Railway deploys this repo as its own service with its own Postgres.
   Env vars: `DATABASE_URL`, `APP_PIN`. `npm start` runs
   `prisma migrate deploy` + the seed before `next start`; the seed is
